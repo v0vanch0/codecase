@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Код доступа · Админ</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Admin App</p>
+        <h1>Админка</h1>
+        <p class="lead">Сотрудники и фотографии из PERCo, защищенные QR-пропуска и анализ серверной по кадру.</p>
+      </div>
+      <div class="hero-status">
+        <div class="status-card">
+          <span>PERCo API</span>
+          <strong id="percoStatusLabel">Ожидание...</strong>
+          <small id="percoStatusMeta"></small>
+        </div>
+        <button id="syncPercoButton" class="ghost-button" type="button">Синхронизировать PERCo</button>
+        <a class="ghost-link" href="/door">Открыть door app</a>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">1. Локальные записи</p>
+            <h2>Добавить сотрудника</h2>
+          </div>
+        </div>
+        <form id="employeeForm" class="stack form-block">
+          <label><span>ФИО</span><input id="employeeName" type="text" required placeholder="Сергей Волков"></label>
+          <label><span>Карта</span><input id="employeeCard" type="text" required placeholder="CARD-003"></label>
+          <button type="submit">Добавить локального сотрудника</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">2. Серверная</p>
+            <h2>Анализ кадра</h2>
+          </div>
+        </div>
+        <div class="camera-controls">
+          <label><span>Камера</span><select id="roomCameraSelect"></select></label>
+          <button id="startRoomCameraButton" class="ghost-button" type="button">Включить камеру</button>
+        </div>
+        <div class="camera-stage">
+          <video id="roomVideo" autoplay playsinline muted></video>
+        </div>
+        <div class="stack form-block">
+          <button id="analyzeRoomButton" type="button">Проанализировать кадр серверной</button>
+          <div id="roomAnalyzeMeta" class="hint">Кадр серверной отправляется на backend, где считается число лиц и ищется нарушитель.</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">3. Справочник</p>
+          <h2>Сотрудники, фото и QR</h2>
+        </div>
+      </div>
+      <div id="employeesList" class="employee-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">4. Мониторинг</p>
+          <h2>Тревоги и состояние</h2>
+        </div>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span>По СКУД внутри</span>
+          <strong id="skudCount">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>По камере внутри</span>
+          <strong id="roomCount">0</strong>
+        </div>
+      </div>
+      <div class="lists">
+        <div>
+          <h3>Кто внутри</h3>
+          <div id="insideList" class="log-list"></div>
+        </div>
+        <div>
+          <h3>Активные тревоги</h3>
+          <div id="incidentsList" class="log-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="captureCanvas" width="320" height="320" hidden></canvas>
+  <script src="/assets/admin.js"></script>
+</body>
+</html>

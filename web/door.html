@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Код доступа · Дверь</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <main class="page door-page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Door App</p>
+        <h1>Пост у двери</h1>
+        <p class="lead">Сканирование QR-пропуска с телефона сотрудника и подтверждение лица.</p>
+      </div>
+      <div class="hero-status">
+        <div class="status-card">
+          <span>Статус системы</span>
+          <strong id="systemLabel">Загрузка...</strong>
+          <small id="statusMeta"></small>
+        </div>
+        <a class="ghost-link" href="/admin">Открыть админку</a>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">1. Камера у двери</p>
+            <h2>QR + лицо</h2>
+          </div>
+        </div>
+        <div class="camera-controls">
+          <label><span>Камера</span><select id="doorCameraSelect"></select></label>
+          <button id="startDoorCameraButton" class="ghost-button" type="button">Включить камеру</button>
+        </div>
+        <div class="camera-stage">
+          <video id="doorVideo" autoplay playsinline muted></video>
+          <div class="face-guide"></div>
+        </div>
+        <div class="stack form-block">
+          <label><span>Направление</span><select id="directionSelect"><option value="entry">Вход</option><option value="exit">Выход</option></select></label>
+          <div class="qr-tools">
+            <button id="scanQrButton" type="button">Сканировать QR</button>
+            <button id="confirmPendingButton" class="ghost-button" type="button">Подтвердить лицо</button>
+          </div>
+          <div id="qrScanMeta" class="hint">Покажите QR сотрудника на втором телефоне и считайте его дверной камерой.</div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">2. Текущий поток</p>
+            <h2>2FA и события</h2>
+          </div>
+        </div>
+        <div class="lists">
+          <div>
+            <h3>Ожидание 2FA</h3>
+            <div id="pendingAttempt" class="log-list"></div>
+          </div>
+          <div>
+            <h3>Последние события</h3>
+            <div id="eventsList" class="log-list"></div>
+          </div>
+          <div>
+            <h3>Активные тревоги</h3>
+            <div id="incidentsList" class="log-list"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <canvas id="captureCanvas" width="320" height="320" hidden></canvas>
+  <script src="/assets/door.js"></script>
+</body>
+</html>
